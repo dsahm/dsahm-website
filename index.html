@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daniel Sahm - Software Development</title>
-  <meta name="description" content="Daniel Sahm develops native iOS and Android apps for companies. One-person software business in Hennef, Germany.">
+  <meta name="description" content="Daniel Sahm develops software for companies, mainly native iOS and Android apps. One-person business in Hennef, Germany.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/lang.js"></script>
@@ -13,31 +13,33 @@
 <body>
   <main>
     <section class="split" id="split" data-side="both" aria-labelledby="title">
-      <h1 class="sr" id="title"><span lang="en">Daniel Sahm, software development for iOS and Android</span><span lang="de">Daniel Sahm, Softwareentwicklung für iOS und Android</span></h1>
+      <h1 class="sr" id="title"><span lang="en">Daniel Sahm, software development</span><span lang="de">Daniel Sahm, Softwareentwicklung</span></h1>
 
       <div class="sides" role="group" aria-label="Choose a side" data-de-label="Seite wählen">
         <button type="button" data-go="ios" aria-pressed="false">iOS</button>
-        <button type="button" data-go="both" aria-pressed="true"><span lang="en">Both</span><span lang="de">Beides</span></button>
+        <button type="button" data-go="home" aria-pressed="false"><span lang="en">Anything</span><span lang="de">Alles</span></button>
         <button type="button" data-go="android" aria-pressed="false">Android</button>
       </div>
 
-      <div class="layer other" inert>
+      <div class="layer other">
         <div class="masthead" aria-hidden="true">
           <p class="name"><span><i style="font-variation-settings:'wght' 900,'wdth' 60">D</i><i style="font-variation-settings:'wght' 300,'wdth' 151">a</i><i style="font-variation-settings:'wght' 1000,'wdth' 100">n</i><i style="font-variation-settings:'wght' 500,'wdth' 25">i</i><i style="font-variation-settings:'wght' 200,'wdth' 120">e</i><i style="font-variation-settings:'wght' 1000,'wdth' 151">l</i></span> <span><i style="font-variation-settings:'wght' 1000,'wdth' 40">S</i><i style="font-variation-settings:'wght' 250,'wdth' 151">a</i><i style="font-variation-settings:'wght' 800,'wdth' 70">h</i><i style="font-variation-settings:'wght' 1000,'wdth' 130">m</i></span></p>
           <p class="trade"><span><span lang="en">Software development</span><span lang="de">Softwareentwicklung</span></span><span><span lang="en">Hennef, Germany</span><span lang="de">Hennef</span></span></p>
         </div>
 
-        <div class="about">
-          <h2><span lang="en">Something else</span><span lang="de">Etwas anderes</span></h2>
-          <p><span lang="en">Most of my work is iOS and Android. With AI tools I'm open to pretty much anything else, too.</span><span lang="de">Ich arbeite vor allem an iOS- und Android-Apps. Mit KI-Tools bin ich aber auch für so ziemlich alles andere offen.</span></p>
-        </div>
-
         <form class="demo" id="other-form">
           <label for="other-need"><span lang="en">I need</span><span lang="de">Ich brauche</span></label>
           <input id="other-need" type="text" maxlength="120" autocomplete="off" placeholder="a website for my bakery">
-          <a id="other-ask" role="link"><span lang="en">Ask Daniel</span><span lang="de">Daniel fragen</span></a>
-          <p><span lang="en">Requests like this are welcome in 2027, too.</span><span lang="de">Solche Anfragen sind auch 2027 willkommen.</span></p>
+          <div class="other-actions">
+            <a id="other-ask" role="link"><span lang="en">Ask Daniel</span><span lang="de">Daniel fragen</span></a>
+            <button type="button" id="see-side" hidden></button>
+          </div>
+          <p><span lang="en">I'm actually booked out for all of 2027, but I'm always happy to get interesting requests.</span><span lang="de">Ich bin eigentlich für das gesamte Jahr 2027 ausgebucht, freue mich aber jederzeit über interessante Anfragen.</span></p>
         </form>
+
+        <div class="about">
+          <p><span lang="en">With AI tools I'm open to pretty much anything. Most of my work is iOS and Android apps.</span><span lang="de">Mit KI-Tools bin ich für so ziemlich alles offen. Am meisten arbeite ich an iOS- und Android-Apps.</span></p>
+        </div>
       </div>
 
       <div class="layer ios">
@@ -93,19 +95,20 @@
         </div>
       </div>
 
-      <button type="button" class="open-other" data-go="other" aria-pressed="false"><span lang="en"><span class="long">Something else</span><span class="short">Else</span></span><span lang="de"><span class="long">Etwas anderes</span><span class="short">Sonst</span></span></button>
+      <button type="button" class="strip strip-ios" data-go="ios-half" tabindex="-1" aria-hidden="true">iOS</button>
+      <button type="button" class="strip strip-android" data-go="android-half" tabindex="-1" aria-hidden="true">Android</button>
 
-      <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Line between iOS and Android" data-de-label="Linie zwischen iOS und Android" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Both">
+      <div class="handle handle-ios" id="handle-ios" role="slider" tabindex="0" aria-label="iOS curtain" data-de-label="iOS-Vorhang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M10 5 3 12l7 7M22 5l7 7-7 7"/></svg>
+      </div>
+      <div class="handle handle-android" id="handle-android" role="slider" tabindex="0" aria-label="Android curtain" data-de-label="Android-Vorhang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
         <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M10 5 3 12l7 7M22 5l7 7-7 7"/></svg>
       </div>
     </section>
 
     <section class="plain">
-      <p class="lead"><span lang="en">I'm Daniel Sahm. I run a one-person software business in Hennef, Germany, and develop iOS and Android apps for companies.</span><span lang="de">Ich bin Daniel Sahm, selbstständiger Softwareentwickler in Hennef. Ich entwickle iOS- und Android-Apps für Unternehmen.</span></p>
+      <p class="lead"><span lang="en">I'm Daniel Sahm. I run a one-person business in Hennef, Germany, and develop software for companies, mainly iOS and Android apps.</span><span lang="de">Ich bin Daniel Sahm, selbstständiger Softwareentwickler in Hennef. Ich entwickle Software für Unternehmen, vor allem iOS- und Android-Apps.</span></p>
       <div class="notes">
-        <p><span lang="en">The apps are native on both platforms. Some projects share Kotlin code between the two, others don't. I think that depends mostly on the team that has to maintain it afterwards.</span><span lang="de">Die Apps sind auf beiden Plattformen nativ. Manche Projekte teilen sich Kotlin-Code, andere nicht. Ich glaube, das hängt vor allem vom Team ab, das ihn danach pflegen muss.</span></p>
-        <p><span lang="en">Mobile is my main focus, but with AI tools I'm open to other kinds of software, too.</span><span lang="de">Mobile Apps sind mein Schwerpunkt, aber mit KI-Tools bin ich auch für andere Software offen.</span></p>
-        <p><span lang="en">I'm booked out for 2027, but always open to interesting requests.</span><span lang="de">2027 bin ich ausgebucht, aber für interessante Anfragen immer offen.</span></p>
         <p><span lang="en">I also have an app of my own, <a href="https://smart-nudges.net">smart nudges</a>. It's a to-do list for iPhone and iPad that turns the emails I send myself into tasks.</span><span lang="de">Ich habe auch eine eigene App, <a href="https://smart-nudges.net">smart nudges</a>. Das ist eine To-do-Liste für iPhone und iPad. E-Mails, die ich mir selbst schicke, werden darin automatisch zu Aufgaben.</span></p>
       </div>
       <address>

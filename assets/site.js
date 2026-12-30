@@ -5,7 +5,7 @@ const freeFrom = new Date(2028, 0, 1);
 const texts = {
   en: {
     locale: "en-US",
-    both: "Both",
+    see: { ios: "See the iOS side", android: "See the Android side", both: "See both sides" },
     booked: "Booked out for 2027",
     pickDay: "Pick a day",
     askAbout: (month) => `Ask About ${month}`,
@@ -13,15 +13,17 @@ const texts = {
     needSubject: (need) => `I need ${need}`,
     suggestions: [
       "a website for my bakery",
+      "an iPhone app",
       "a game about pigeons",
       "4,000 PDFs renamed",
+      "an Android app",
       "our old printer to behave",
       "a dashboard for my beehives",
     ],
   },
   de: {
     locale: "de-DE",
-    both: "Beides",
+    see: { ios: "iOS-Seite ansehen", android: "Android-Seite ansehen", both: "Beide Seiten ansehen" },
     booked: "2027 ausgebucht",
     pickDay: "Tag auswählen",
     askAbout: (month) => `${month} anfragen`,
@@ -29,8 +31,10 @@ const texts = {
     needSubject: (need) => `Ich brauche ${need}`,
     suggestions: [
       "eine Seite für mein Café",
+      "eine iPhone-App",
       "ein Spiel über Tauben",
       "4.000 umbenannte PDFs",
+      "eine Android-App",
       "einen Drucker, der gehorcht",
       "ein Dashboard für Bienen",
     ],
@@ -43,64 +47,101 @@ function setAsk(link, subject) {
   else link.removeAttribute("href");
 }
 
-/* The line between the two sides, and the gap behind it */
+/* Two curtains, iOS from the left and Android from the right. Each side is [end of iOS, start of Android] in percent. */
 const split = $("split");
-const handle = $("handle");
-const stops = ["android", "both", "ios"];
-const labels = { android: "Android", both: text.both, ios: "iOS" };
+const handles = { ios: $("handle-ios"), android: $("handle-android") };
+const sides = {
+  home: [0, 100],
+  "ios-half": [50, 100],
+  "android-half": [0, 50],
+  ajar: [25, 75],
+  both: [50, 50],
+  ios: [100, 100],
+  android: [0, 0],
+};
 let side = "both";
-let chosen = "both";
+let opening;
 
 function go(next) {
-  chosen = next;
-  side = narrow.matches && next === "both" ? "ios" : next;
+  clearTimeout(opening);
+  side = narrow.matches && next !== "ios" && next !== "android" ? "home" : next;
   split.dataset.side = side;
+  split.classList.remove("hint-ios", "hint-android");
   split.style.removeProperty("--x");
   split.style.removeProperty("--y");
-  document.querySelectorAll("[data-go]").forEach((button) => {
+  document.querySelectorAll(".sides [data-go]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.go === side));
   });
-  if (side in labels) {
-    handle.setAttribute("aria-valuenow", String(stops.indexOf(side) * 50));
-    handle.setAttribute("aria-valuetext", labels[side]);
-  }
-  split.querySelector(".ios").inert = side === "android" || side === "other";
-  split.querySelector(".android").inert = side === "ios" || side === "other";
-  split.querySelector(".other").inert = side !== "other";
-  split.querySelectorAll(".ios .about, .android .about").forEach((about) => { about.inert = side === "both"; });
+  const [iosEnd, androidStart] = sides[side];
+  handles.ios.setAttribute("aria-valuenow", String(iosEnd));
+  handles.android.setAttribute("aria-valuenow", String(100 - androidStart));
+  split.querySelector(".ios").inert = iosEnd < 50;
+  split.querySelector(".android").inert = androidStart > 50;
+  split.querySelector(".ios .about").inert = side !== "ios";
+  split.querySelector(".android .about").inert = side !== "android";
+  split.querySelector(".other").inert = iosEnd === androidStart;
 }
 
 document.querySelectorAll("[data-go]").forEach((button) => {
   button.addEventListener("click", () => go(button.dataset.go));
 });
 
-const dragPosition = (event) => {
-  const box = split.getBoundingClientRect();
-  return Math.min(100, Math.max(0, ((event.clientX - box.left) / box.width) * 100));
-};
-handle.addEventListener("pointerdown", (event) => {
-  handle.setPointerCapture(event.pointerId);
-  split.classList.add("dragging");
-});
-handle.addEventListener("pointermove", (event) => {
-  if (!split.classList.contains("dragging")) return;
-  split.style.setProperty("--x", `${dragPosition(event)}%`);
-  split.style.setProperty("--y", `${dragPosition(event)}%`);
-});
-handle.addEventListener("pointerup", (event) => {
-  if (!split.classList.contains("dragging")) return;
-  split.classList.remove("dragging");
-  go(stops[Math.round(dragPosition(event) / 50)]);
-});
-handle.addEventListener("pointercancel", () => {
-  split.classList.remove("dragging");
-  go(side);
-});
-handle.addEventListener("keydown", (event) => {
-  const step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];
-  if (!step) return;
-  event.preventDefault();
-  go(stops[Math.min(2, Math.max(0, stops.indexOf(side) + step))]);
+/* One curtain was moved to a stop of 0, 50 or 100 percent; the other one stays unless it is in the way. */
+function settle(curtain, stop) {
+  if (stop === 100) return go(curtain);
+  const other = curtain === "ios" ? "android" : "ios";
+  const [iosEnd, androidStart] = sides[side];
+  const otherStop = other === "ios" ? iosEnd : 100 - androidStart;
+  const otherIsHalf = otherStop === 50;
+  if (stop === 50) return go(otherIsHalf ? "both" : `${curtain}-half`);
+  return go(otherIsHalf ? `${other}-half` : "home");
+}
+
+Object.entries(handles).forEach(([curtain, handle]) => {
+  let dragging = false;
+  const position = (event) => {
+    const box = split.getBoundingClientRect();
+    return Math.min(100, Math.max(0, ((event.clientX - box.left) / box.width) * 100));
+  };
+  const release = () => {
+    dragging = false;
+    split.classList.remove("dragging");
+  };
+  handle.addEventListener("pointerdown", (event) => {
+    clearTimeout(opening);
+    handle.setPointerCapture(event.pointerId);
+    split.classList.add("dragging");
+    dragging = true;
+  });
+  handle.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    const x = position(event);
+    const [iosEnd, androidStart] = sides[side];
+    const together = side === "both";
+    split.style.setProperty("--x", `${curtain === "ios" || together ? x : Math.min(x, Math.max(3, iosEnd))}%`);
+    split.style.setProperty("--y", `${curtain === "android" || together ? x : Math.max(x, Math.min(97, androidStart))}%`);
+  });
+  handle.addEventListener("pointerup", (event) => {
+    if (!dragging) return;
+    release();
+    const stop = Math.round(position(event) / 50) * 50;
+    if (side === "both") go({ 0: "android", 50: "both", 100: "ios" }[stop]);
+    else settle(curtain, curtain === "ios" ? stop : 100 - stop);
+  });
+  handle.addEventListener("pointercancel", () => {
+    release();
+    go(side);
+  });
+  handle.addEventListener("keydown", (event) => {
+    const direction = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    const step = curtain === "android" && /Left|Right/.test(event.key) ? -direction : direction;
+    const now = Number(handle.getAttribute("aria-valuenow"));
+    const next = step > 0 ? Math.floor(now / 50) * 50 + 50 : Math.ceil(now / 50) * 50 - 50;
+    settle(curtain, Math.min(100, Math.max(0, next)));
+    if (side === "both") handles.ios.focus();
+  });
 });
 
 /* On wide screens the gap between the words sits on the line, and all versions share a baseline. */
@@ -136,7 +177,7 @@ function fitNames() {
 }
 document.fonts.ready.then(fitNames);
 addEventListener("resize", fitNames);
-narrow.addEventListener("change", () => go(chosen));
+narrow.addEventListener("change", () => go(side));
 
 /* iOS: a wheel of months */
 const today = new Date();
@@ -245,22 +286,59 @@ document.querySelector(".md-card").addEventListener("pointerdown", (event) => {
 });
 paintDays();
 
-/* Everything else: a text field with changing suggestions */
+/* The text field: its suggestions, and the curtains that follow what is typed */
 const need = $("other-need");
+const seeSide = $("see-side");
 let suggestion = 0;
+let wanted = null;
+let pause;
+
+function sideFor(value) {
+  const ios = /iphone|ipad|\bios\b/i.test(value);
+  const android = /android/i.test(value);
+  if (ios !== android) return ios ? "ios" : "android";
+  const app = /(^|[\s-])(handy|mobile)?-?apps?\b/i.test(value) && !/web[\s-]?app/i.test(value);
+  return ios || app ? "both" : null;
+}
+function readNeed() {
+  const value = need.value.trim();
+  setAsk($("other-ask"), value && text.needSubject(value));
+  clearTimeout(pause);
+  pause = setTimeout(() => {
+    const next = sideFor(value);
+    if (next === wanted) return;
+    wanted = next;
+    const shown = next === "both" && narrow.matches ? "ios" : next;
+    seeSide.hidden = !shown;
+    if (shown) {
+      seeSide.textContent = text.see[shown];
+      seeSide.dataset.target = shown;
+    }
+    go({ ios: "ios-half", android: "android-half", both: "ajar" }[next] ?? "home");
+  }, 600);
+}
 need.placeholder = text.suggestions[suggestion];
-const paintNeed = () => setAsk($("other-ask"), need.value.trim() && text.needSubject(need.value.trim()));
-need.addEventListener("input", paintNeed);
+need.addEventListener("input", readNeed);
+seeSide.addEventListener("click", () => go(seeSide.dataset.target));
 $("other-form").addEventListener("submit", (event) => {
   event.preventDefault();
   if (need.value.trim()) $("other-ask").click();
 });
 setInterval(() => {
-  if (side !== "other" || calm.matches) return;
+  if (side !== "home" || need.value || calm.matches) return;
   suggestion = (suggestion + 1) % text.suggestions.length;
   need.placeholder = text.suggestions[suggestion];
-}, 2600);
-paintNeed();
+  const hint = sideFor(need.placeholder);
+  if (hint) split.classList.add(`hint-${hint}`);
+}, 2800);
+split.addEventListener("animationend", (event) => {
+  if (event.target === split) split.classList.remove("hint-ios", "hint-android");
+});
+setAsk($("other-ask"), "");
 
-/* Phones start on their own side. */
-go(narrow.matches && /Android/i.test(navigator.userAgent) ? "android" : "both");
+/* The page opens on the closed curtains, then they part. */
+if (narrow.matches || calm.matches) go("home");
+else {
+  go("both");
+  opening = setTimeout(() => go("home"), 1200);
+}
