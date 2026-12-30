@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-de-title="Daniel Sahm - Softwareentwicklung">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daniel Sahm - Software Development</title>
+  <meta name="description" content="Daniel Sahm develops native iOS and Android apps for companies. One-person software business in Hennef, Germany.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/lang.js"></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="split" id="split" data-side="both" aria-labelledby="title">
+      <h1 class="sr" id="title"><span lang="en">Daniel Sahm, software development for iOS and Android</span><span lang="de">Daniel Sahm, Softwareentwicklung für iOS und Android</span></h1>
+
+      <div class="sides" role="group" aria-label="Choose a side" data-de-label="Seite wählen">
+        <button type="button" data-go="ios" aria-pressed="false">iOS</button>
+        <button type="button" data-go="both" aria-pressed="true"><span lang="en">Both</span><span lang="de">Beides</span></button>
+        <button type="button" data-go="android" aria-pressed="false">Android</button>
+      </div>
+
+      <div class="layer other" inert>
+        <div class="masthead" aria-hidden="true">
+          <p class="name"><span><i style="font-variation-settings:'wght' 900,'wdth' 60">D</i><i style="font-variation-settings:'wght' 300,'wdth' 151">a</i><i style="font-variation-settings:'wght' 1000,'wdth' 100">n</i><i style="font-variation-settings:'wght' 500,'wdth' 25">i</i><i style="font-variation-settings:'wght' 200,'wdth' 120">e</i><i style="font-variation-settings:'wght' 1000,'wdth' 151">l</i></span> <span><i style="font-variation-settings:'wght' 1000,'wdth' 40">S</i><i style="font-variation-settings:'wght' 250,'wdth' 151">a</i><i style="font-variation-settings:'wght' 800,'wdth' 70">h</i><i style="font-variation-settings:'wght' 1000,'wdth' 130">m</i></span></p>
+          <p class="trade"><span><span lang="en">Software development</span><span lang="de">Softwareentwicklung</span></span><span><span lang="en">Hennef, Germany</span><span lang="de">Hennef</span></span></p>
+        </div>
+
+        <div class="about">
+          <h2><span lang="en">Something else</span><span lang="de">Etwas anderes</span></h2>
+          <p><span lang="en">Most of my work is iOS and Android. With AI tools I'm open to pretty much anything else, too. There's no standard picker for that, so you get a text field.</span><span lang="de">Ich arbeite vor allem an iOS- und Android-Apps. Mit KI-Tools bin ich aber auch für so ziemlich alles andere offen. Dafür gibt es kein fertiges Auswahlfeld, also bekommen Sie ein Textfeld.</span></p>
+        </div>
+
+        <form class="demo" id="other-form">
+          <label for="other-need"><span lang="en">I need</span><span lang="de">Ich brauche</span></label>
+          <input id="other-need" type="text" maxlength="120" autocomplete="off" placeholder="a website for my bakery">
+          <a id="other-ask" role="link"><span lang="en">Ask Daniel</span><span lang="de">Daniel fragen</span></a>
+          <p><span lang="en">Booked out for 2027 here as well, free from January 2028.</span><span lang="de">Auch hier: 2027 ausgebucht, frei ab Januar 2028.</span></p>
+        </form>
+      </div>
+
+      <div class="layer ios">
+        <div class="masthead" aria-hidden="true">
+          <p class="name"><span>Daniel</span> <span>Sahm</span></p>
+          <p class="trade"><span><span lang="en">Software development</span><span lang="de">Softwareentwicklung</span></span><span><span lang="en">Hennef, Germany</span><span lang="de">Hennef</span></span></p>
+        </div>
+
+        <div class="demo">
+          <div class="ios-card" id="ios-card">
+            <h2><span lang="en">Book Daniel</span><span lang="de">Daniel buchen</span></h2>
+            <p class="ios-sub"><span lang="en">Booked out for 2027. Free from 2028.</span><span lang="de">2027 ausgebucht. Ab 2028 wieder frei.</span></p>
+            <div class="wheel-box">
+              <div class="wheel" id="wheel" tabindex="0" role="spinbutton" aria-label="Month" data-de-label="Monat"></div>
+            </div>
+            <a class="ios-button" id="ios-ask" role="link"></a>
+          </div>
+        </div>
+
+        <div class="about">
+          <h2><span lang="en">Just iOS</span><span lang="de">Nur iOS</span></h2>
+          <p><span lang="en">I write iPhone and iPad apps in Swift and SwiftUI. If you have an iPhone, the month wheel should feel familiar.</span><span lang="de">Ich schreibe Apps für iPhone und iPad in Swift und SwiftUI. Wenn Sie ein iPhone haben, sollte Ihnen das Monatsrad bekannt vorkommen.</span></p>
+        </div>
+      </div>
+
+      <div class="layer android">
+        <div class="masthead" aria-hidden="true">
+          <p class="name"><span>Daniel</span> <span>Sahm</span></p>
+          <p class="trade"><span><span lang="en">Software development</span><span lang="de">Softwareentwicklung</span></span><span><span lang="en">Hennef, Germany</span><span lang="de">Hennef</span></span></p>
+        </div>
+
+        <div class="about">
+          <h2><span lang="en">Just Android</span><span lang="de">Nur Android</span></h2>
+          <p><span lang="en">I write Android apps in Kotlin, with Compose for the interface. The calendar is modelled on the Material date picker, including the ripple when you tap a day.</span><span lang="de">Ich schreibe Android-Apps in Kotlin, die Oberfläche in Compose. Der Kalender ist der Datumsauswahl von Material nachempfunden, samt der kleinen Welle beim Antippen.</span></p>
+        </div>
+
+        <div class="demo">
+          <div class="md-card">
+            <h2><span lang="en">Book Daniel, free from January 2028</span><span lang="de">Daniel buchen, frei ab Januar 2028</span></h2>
+            <p class="md-headline" id="md-headline" aria-live="polite">Pick a day</p>
+            <div class="md-nav">
+              <span id="md-month"></span>
+              <button type="button" id="md-prev" aria-label="Previous month" data-de-label="Vorheriger Monat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button>
+              <button type="button" id="md-next" aria-label="Next month" data-de-label="Nächster Monat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button>
+            </div>
+            <div class="md-week" aria-hidden="true"><span>M</span><span><span lang="en">T</span><span lang="de">D</span></span><span><span lang="en">W</span><span lang="de">M</span></span><span><span lang="en">T</span><span lang="de">D</span></span><span>F</span><span>S</span><span>S</span></div>
+            <div class="md-days" id="md-days"></div>
+            <div class="md-actions">
+              <button type="button" id="md-cancel"><span lang="en">Cancel</span><span lang="de">Abbrechen</span></button>
+              <a id="md-ok" role="link">OK</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="open-other" data-go="other" aria-pressed="false"><span lang="en"><span class="long">Something else</span><span class="short">Else</span></span><span lang="de"><span class="long">Etwas anderes</span><span class="short">Sonst</span></span></button>
+
+      <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Line between iOS and Android" data-de-label="Linie zwischen iOS und Android" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Both">
+        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M10 5 3 12l7 7M22 5l7 7-7 7"/></svg>
+      </div>
+    </section>
+
+    <section class="plain">
+      <p class="lead"><span lang="en">I'm Daniel Sahm. I run a one-person software business in Hennef, Germany, and develop iOS and Android apps for other companies.</span><span lang="de">Ich bin Daniel Sahm, selbstständiger Softwareentwickler in Hennef. Ich entwickle iOS- und Android-Apps für andere Unternehmen.</span></p>
+      <div class="notes">
+        <p><span lang="en">The apps are native on both platforms. Some projects share Kotlin code between the two, others don't. I think that depends mostly on the team that has to maintain it afterwards.</span><span lang="de">Die Apps sind auf beiden Plattformen nativ. Manche Projekte teilen sich Kotlin-Code, andere nicht. Ich glaube, das hängt vor allem vom Team ab, das ihn danach pflegen muss.</span></p>
+        <p><span lang="en">Mobile is my main focus, but with AI tools I'm open to other kinds of software, too.</span><span lang="de">Mobile Apps sind mein Schwerpunkt, aber mit KI-Tools bin ich auch für andere Software offen.</span></p>
+        <p><span lang="en">I'm booked out for 2027 and free again from January 2028. If you plan that far ahead, pick a date in one of the calendars above and it will start an email to me.</span><span lang="de">2027 bin ich ausgebucht, ab Januar 2028 wieder frei. Wenn Sie so weit im Voraus planen, wählen Sie oben in einem der Kalender ein Datum, dann öffnet sich eine E-Mail an mich.</span></p>
+        <p><span lang="en">I also have an app of my own, <a href="https://smart-nudges.net">smart nudges</a>. It's a to-do list for iPhone and iPad, and it clicks when you finish a task.</span><span lang="de">Ich habe auch eine eigene App, <a href="https://smart-nudges.net">smart nudges</a>. Das ist eine To-do-Liste für iPhone und iPad, und sie klickt, wenn man eine Aufgabe erledigt.</span></p>
+      </div>
+      <address>
+        <p>Daniel Sahm<br>Bingenberg 17<br>53773 Hennef<br><span lang="en">Germany</span><span lang="de">Deutschland</span></p>
+        <p><a id="contact" href="mailto:dsahm.dev@gmail.com">dsahm.dev@gmail.com</a><br><a href="tel:+4915679831285">+49 15679 831285</a></p>
+      </address>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Daniel Sahm.</p>
+    <nav aria-label="Legal" data-de-label="Rechtliches"><a href="imprint.html"><span lang="en">Legal notice (Impressum)</span><span lang="de">Impressum</span></a> <a href="privacy.html"><span lang="en">Privacy</span><span lang="de">Datenschutz</span></a> <a data-switch href="?lang=de">Deutsch</a></nav>
+  </footer>
+</body>
+</html>
